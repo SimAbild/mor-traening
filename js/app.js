@@ -29,9 +29,9 @@ function tidTekst(sekunder) {
   return `${sekunder} sek`;
 }
 
-// Hendes eget tal, eller startværdien fra program.js
+// Hendes eget tal, eller startværdien fra program.js. Aldrig over øvelsens grænse
 const vaerdi = oevelse =>
-  Lager.maal(bruger.id)[oevelse.id] ?? oevelse.sekunder ?? oevelse.gentagelser;
+  Math.min(Lager.maal(bruger.id)[oevelse.id] ?? oevelse.sekunder ?? oevelse.gentagelser, oevelse.hoejst ?? Infinity);
 
 function maalTekst(oevelse, tal) {
   if (!oevelse.sekunder) return `${tal} gange`;
@@ -210,7 +210,8 @@ function fremgangHtml(oevelse) {
 function juster(knap) {
   const oevelse = bruger.program.oevelser.find(o => o.id === knap.dataset.id);
   const skift = Number(knap.dataset.skift);
-  const nyVaerdi = Math.max(oevelse.spring, vaerdi(oevelse) + skift * oevelse.spring);
+  const oensket = Math.max(oevelse.spring, vaerdi(oevelse) + skift * oevelse.spring);
+  const nyVaerdi = Math.min(oensket, oevelse.hoejst ?? Infinity);
   if (raekker(oevelse).some(r => r.id === nedtaelling?.id)) stopTid();
   const gemt = Lager.gemMaal(bruger.id, oevelse.id, nyVaerdi);
   app.querySelector(`[data-kort="${oevelse.id}"]`).outerHTML = oevelseKort(oevelse);
@@ -311,7 +312,6 @@ function fortrydAfslut() {
 
 function medieHtml(oevelse) {
   if (!oevelse.medie) return `<div class="medie tom">Video kommer snart</div>`;
-  if (oevelse.medie.youtube) return `<div class="medie youtube"><div id="youtube"></div></div>`;
   if (oevelse.medie.endsWith(".mp4")) {
     // muted + playsinline er nødvendigt for, at iPhone afspiller automatisk
     return `<video class="medie" src="${oevelse.medie}" autoplay loop muted playsinline></video>`;
@@ -330,50 +330,6 @@ function visVejledning(id) {
   `;
   vejledning.showModal();
   vejledning.scrollTop = 0;
-  if (oevelse.medie?.youtube) startYoutube(oevelse.medie);
-}
-
-/* ---------- YouTube ---------- */
-
-let youtubeKlar = null;   // hentes først, når den første video åbnes
-let youtubeLoop = null;
-
-function hentYoutube() {
-  youtubeKlar ??= new Promise((klar, fejl) => {
-    window.onYouTubeIframeAPIReady = klar;
-    const script = document.createElement("script");
-    script.src = "https://www.youtube.com/iframe_api";
-    script.onerror = () => { youtubeKlar = null; script.remove(); fejl(); };
-    document.head.append(script);
-  });
-  return youtubeKlar;
-}
-
-async function startYoutube({ youtube, fra, til }) {
-  const plads = document.getElementById("youtube");
-  const visBesked = () => {
-    const ramme = vejledning.querySelector(".youtube");
-    if (ramme) ramme.outerHTML = `<div class="medie tom">Videoen kan ikke vises lige nu</div>`;
-  };
-  try {
-    await hentYoutube();
-  } catch {
-    if (plads.isConnected) visBesked();
-    return;
-  }
-  if (!plads.isConnected) return;   // vinduet blev lukket, mens vi ventede
-
-  const afspiller = new YT.Player(plads, {
-    host: "https://www.youtube-nocookie.com",
-    videoId: youtube,
-    playerVars: { start: fra, autoplay: 1, mute: 1, playsinline: 1, rel: 0 },
-    events: { onError: visBesked }
-  });
-  // Gentager kun det stykke, der viser øvelsen, så det virker som en GIF
-  clearInterval(youtubeLoop);
-  youtubeLoop = setInterval(() => {
-    if (afspiller.getCurrentTime?.() >= til) afspiller.seekTo(fra, true);
-  }, 300);
 }
 
 /* ---------- Nedtælling ---------- */
@@ -481,7 +437,6 @@ document.addEventListener("click", e => {
 });
 
 vejledning.addEventListener("close", () => {
-  clearInterval(youtubeLoop);
   vejledning.innerHTML = "";
 });
 
