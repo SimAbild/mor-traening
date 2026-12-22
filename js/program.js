@@ -9,8 +9,7 @@
 // Startværdien bruges kun, indtil hun selv trykker − eller +.
 // Derefter husker telefonen hendes eget tal.
 //
-// medie:        fx "medier/sideplanke.mp4" eller "medier/sideplanke.gif"
-//               eller { youtube: "video-id", fra: 14, til: 42 } (sekunder)
+// medie:        fx "medier/sideplanke.webp". Animationerne laves med animationer/lav_animationer.py
 //
 // Siden er offentlig: skriv ikke efternavn eller helbredsoplysninger her.
 
@@ -23,7 +22,7 @@ const PROGRAM = {
       saet: 1,
       sekunder: 600,
       spring: 60,
-      medie: { youtube: "OXZTvQvB5_Q", fra: 318, til: 345 },
+      medie: "medier/vibrationsbraet.webp",
       fokus: "Bløde knæ, og stå afslappet.",
       trin: [
         "Hold ved noget, når du stiger op.",
@@ -39,7 +38,7 @@ const PROGRAM = {
       sider: true,
       sekunder: 30,
       spring: 5,
-      medie: { youtube: "rQSOhTUM948", fra: 14, til: 42 },
+      medie: "medier/sideplanke.webp",
       fokus: "Spænd let i maven, og træk vejret.",
       trin: [
         "Lig på siden med bøjede knæ.",
@@ -55,7 +54,7 @@ const PROGRAM = {
       sider: true,
       gentagelser: 8,
       spring: 1,
-      medie: { youtube: "lFz0wn_ssxs", fra: 14, til: 31 },
+      medie: "medier/donkey-kicks.webp",
       fokus: "Løft med ballen, ikke med lænden.",
       trin: [
         "Lig på maven, og bøj det ene knæ.",
@@ -70,7 +69,7 @@ const PROGRAM = {
       saet: 3,
       gentagelser: 8,
       spring: 1,
-      medie: { youtube: "io-xH6qYAk0", fra: 3, til: 24 },
+      medie: "medier/hinge.webp",
       fokus: "Ribben over hofter. Ryggen forbliver lang.",
       trin: [
         "Stå i hoftebredde med bløde knæ, uden vægt.",
@@ -86,7 +85,7 @@ const PROGRAM = {
       sider: true,
       gentagelser: 8,
       spring: 1,
-      medie: { youtube: "BwXfH8etSwY", fra: 4, til: 27 },
+      medie: "medier/hoftestraek.webp",
       fokus: "Mærk strækket foran på hoften.",
       trin: [
         "Stil stolen mod en væg, og hold ved noget.",
@@ -102,7 +101,7 @@ const PROGRAM = {
       gentagelser: 8,
       spring: 1,
       note: "på hvert ben",
-      medie: { youtube: "4FJm-YSAB3M", fra: 33, til: 62 },
+      medie: "medier/elephant-walks.webp",
       fokus: "Stille og roligt. Bøj dig kun lidt.",
       trin: [
         "Stå med hænderne på køkkenbordet.",
