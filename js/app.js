@@ -29,9 +29,9 @@ function tidTekst(sekunder) {
   return `${sekunder} sek`;
 }
 
-// Hendes eget tal, eller startværdien fra program.js
+// Hendes eget tal, eller startværdien fra program.js. Aldrig over øvelsens grænse
 const vaerdi = oevelse =>
-  Lager.maal(bruger.id)[oevelse.id] ?? oevelse.sekunder ?? oevelse.gentagelser;
+  Math.min(Lager.maal(bruger.id)[oevelse.id] ?? oevelse.sekunder ?? oevelse.gentagelser, oevelse.hoejst ?? Infinity);
 
 function maalTekst(oevelse, tal) {
   if (!oevelse.sekunder) return `${tal} gange`;
@@ -210,7 +210,8 @@ function fremgangHtml(oevelse) {
 function juster(knap) {
   const oevelse = bruger.program.oevelser.find(o => o.id === knap.dataset.id);
   const skift = Number(knap.dataset.skift);
-  const nyVaerdi = Math.max(oevelse.spring, vaerdi(oevelse) + skift * oevelse.spring);
+  const oensket = Math.max(oevelse.spring, vaerdi(oevelse) + skift * oevelse.spring);
+  const nyVaerdi = Math.min(oensket, oevelse.hoejst ?? Infinity);
   if (raekker(oevelse).some(r => r.id === nedtaelling?.id)) stopTid();
   const gemt = Lager.gemMaal(bruger.id, oevelse.id, nyVaerdi);
   app.querySelector(`[data-kort="${oevelse.id}"]`).outerHTML = oevelseKort(oevelse);

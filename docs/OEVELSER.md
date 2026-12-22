@@ -73,7 +73,7 @@ Hoved, ryg og bækken er én lang linje. Skinnebenene er næsten lodrette.
 viser også vejen op, fordi hoften går *frem og op*.
 
 **Tid:** McGills begynderudgave starter med 15, 10 og 5 sekunder. [1] ACE bruger hold på
-højst 8-10 sekunder. [8] De nuværende 3 × 30 sekunder er altså meget for en begynder.
+højst 8-10 sekunder. [8] Appen starter derfor på 3 × 10 sekunder.
 
 **Ikke for alle:** Frarådes ved akut nervesmerte ned i benet, som ikke er under behandling,
 og ved akutte skulderproblemer. [9]
@@ -191,22 +191,22 @@ symptomer der løber ned i foden. [16]
 **Skal kunne ses:** Tydeligt bøjede knæ og en rolig overkrop.
 
 **Tid:** Forskning bruger typisk korte perioder på 30-60 sekunder med pauser. [20]
-Ti minutter i træk som første mål har jeg ikke fundet støtte for.
+Ti minutter i træk som første mål har jeg ikke fundet støtte for. Appen bruger 3 × 60 sekunder.
 
 **Vigtigt:** Flere kilder fraråder vibrationsbræt ved en akut diskusprolaps og flere
 andre tilstande. Læs vejledningen til brættet, og spørg en læge ved tvivl. [21]
 
 ---
 
-## Forslag til ændringer i appen (ikke lavet)
-| Øvelse | Nu | Forslag |
+## Ændringer i appen efter guiden (lavet)
+| Øvelse | Før | Nu |
 |---|---|---|
-| Sideplanke | 3 × 30 sek. | Start på 3 × 10 sek. |
-| Vibrationsbræt | 10 min. i træk | Korte perioder med pause |
-| Donkey kicks | "Løft foden et lille stykke" | Tilføj "hoftebenene bliver i gulvet" |
-| Hoftestræk | "Skub hoften roligt frem" | Tilføj tuck før skub, og hold i 5 sek. |
-| Hoftebøjning | "Skub numsen bagud" | Tilføj "uden at svaje" |
-| Elephant walks | "Bøj dig kun så langt frem ..." | Tilføj "numsen bagud, lang ryg" |
+| Sideplanke | 3 × 30 sek. | Starter på 3 × 10 sek. |
+| Vibrationsbræt | 10 min. i træk | 3 × 60 sek. med pause, og højst 60 sek. ad gangen |
+| Donkey kicks | "Løft foden et lille stykke" | "Hoften bliver i gulvet" |
+| Hoftestræk | "Skub hoften roligt frem" | Halebenet ind først, så hoften frem. Hold i 5 sek. |
+| Hoftebøjning | "Skub numsen bagud" | Tilføjet: ryggen svajer ikke |
+| Elephant walks | "Bøj dig kun så langt frem ..." | Tilføjet: numsen bagud, lang ryg |
 
 ## Hvor sikker er viden?
 - **God enighed:** hoftebøjning, hoftestræk og slutstillingen i sideplanke.
