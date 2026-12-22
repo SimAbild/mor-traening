@@ -37,7 +37,8 @@ En meget enkel træningsapp til én bruger på iPhone. Hun skal kunne se dagens
 Rigtigt login, server og database, grafer, flere programmer og notifikationer.
 
 ## 3. Krav til kvalitet
-- Tekst på mindst 20 px i øvelserne og store trykflader.
+- Tekst på ca. 17 px i øvelserne og store trykflader.
+- Hele forsiden kan ses uden at scrolle på iPhone.
 - Ingen personlige oplysninger eller helbredsoplysninger i det offentlige repo.
 - Data, der allerede er gemt på telefonen, må ikke gå tabt ved en opdatering.
 

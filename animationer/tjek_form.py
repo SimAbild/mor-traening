@@ -80,6 +80,8 @@ krav("hoftestraek", "begge fødder står stille", max(flyt([k.ankel[s] for k in 
 
 h = K["elephant-walks"]
 krav("elephant-walks", "det strakte ben er lige på begge sider", knae(h[0], 1) > 177 and knae(h[15], -1) > 177, f"{knae(h[0], 1):.0f} og {knae(h[15], -1):.0f} grader")
+skraa = max(mellem_retninger((k.hofte[s] - k.ankel[s]) * [1, 1, 0], np.array([0, 1, 0])) for k, s in ((h[0], 1), (h[15], -1)))
+krav("elephant-walks", "det strakte ben står lodret", skraa < 1, f"{skraa:.1f} grader skråt")
 krav("elephant-walks", "det andet knæ er tydeligt bøjet", knae(h[0], -1) < 150 and knae(h[15], 1) < 150, f"{knae(h[0], -1):.0f} grader")
 krav("elephant-walks", "lang, lige ryg", max(mellem_retninger(k.baekken_op, k.ryg_op) for k in h) < 1, "bækken og ryg på linje")
 krav("elephant-walks", "forfødderne glider ikke", max(flyt([taaled(k, s) for k in h]) for s in (1, -1)) < .1, "0 cm")
