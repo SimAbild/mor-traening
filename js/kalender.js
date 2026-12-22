@@ -39,7 +39,7 @@ function tegnKalender() {
       <button class="rund" data-handling="maaned" data-skift="1" aria-label="Næste måned" ${erNu ? "disabled" : ""}>›</button>
     </div>
     <div class="gitter ugedage" aria-hidden="true">${UGEDAGE.map(d => `<span>${d}</span>`).join("")}</div>
-    <div class="gitter">${tomme}${dage}</div>
+    <div class="gitter dage">${tomme}${dage}</div>
     <p class="graa hjaelp">Tryk på en blå dag for at se, hvad du nåede.</p>
   `;
 }
