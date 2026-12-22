@@ -55,7 +55,8 @@ function raekker(oevelse) {
 
 const alleRaekker = () => bruger.program.oevelser.flatMap(raekker);
 
-function visSkaerm(html) {
+function visSkaerm(html, klasse = "") {
+  app.className = klasse;
   app.innerHTML = html;
   window.scrollTo(0, 0);
 }
@@ -89,13 +90,15 @@ function visForside() {
       <h1>Hej ${bruger.navn}</h1>
     </header>
     <section class="kort">
-      <h2>${bruger.program.navn}</h2>
-      <p class="graa">${traenetIDag ? "Du har trænet i dag. Flot!" : `${bruger.program.oevelser.length} øvelser`}</p>
+      <div class="program">
+        <h2>${bruger.program.navn}</h2>
+        <p class="graa">${traenetIDag ? "Trænet i dag. Flot!" : `${bruger.program.oevelser.length} øvelser`}</p>
+      </div>
       <button class="primaer" data-handling="start">${knapTekst}</button>
     </section>
     <section class="kort" id="kalender"></section>
     ${taellereHtml()}
-  `);
+  `, "forside");
   tegnKalender();
 }
 

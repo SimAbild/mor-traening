@@ -108,10 +108,10 @@ const PROGRAM = {
       spring: 1,
       note: "på hvert ben",
       medie: "medier/elephant-walks.webp",
-      fokus: "Stille og roligt. Numsen bagud, og ryggen lang.",
+      fokus: "Benene lodret, og ryggen lang. Stille og roligt.",
       trin: [
-        "Stå med hænderne på køkkenbordet.",
-        "Skub numsen bagud, og bøj dig kun så langt, det er behageligt.",
+        "Stå rank tæt ved køkkenbordet med hoften lige over fødderne.",
+        "Bøj overkroppen ind over bordet, og støt på hænderne.",
         "Bøj det ene knæ, mens du roligt strækker det andet ben.",
         "Skift ben langsomt. Pres ikke strækket."
       ]

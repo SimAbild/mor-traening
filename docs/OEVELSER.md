@@ -146,8 +146,9 @@ Forsiden af hoften på det stående ben er markeret.
 hvor man skal strække så hårdt som muligt.
 
 **Udførelse** [16][17]
-1. Læg hænderne på køkkenbordet med et let tryk.
-2. Bøj i hoften med lang ryg, og **skub numsen bagud**, ligesom i hoftebøjningen.
+1. Stå rank tæt ved køkkenbordet, med **hoften lige over fødderne**.
+2. Bøj i hoften med lang ryg, så overkroppen kommer ind over bordet. Støt let på hænderne.
+   Benene bliver ved med at være lodrette.
 3. Stræk roligt det ene ben, mens det andet knæ bøjer.
 4. Stop ved et *mildt* stræk bag på det strakte ben.
 5. Skift langsomt side. Der er ingen pause, hvor strækket presses.
@@ -155,6 +156,7 @@ hvor man skal strække så hårdt som muligt.
 **Her er kilderne uenige**
 | Spørgsmål | Kilderne | Vores valg |
 |---|---|---|
+| Benene | Fysioterapeut: skub hoften bagud [17] | **Lodrette ben**, hoften over fødderne (Simons valg) |
 | Ryggen | Fysioterapeut: lige ryg [17]. Andre lader den runde | Lang ryg, højt bord |
 | Det strakte knæ | "Stræk helt" [17] eller "lås ikke" [16] | Ser helt lige ud, men presses ikke i lås |
 | Hælene | Ikke beskrevet i de læste kilder | Det strakte bens hæl i gulvet. Det bøjede bens hæl må løfte sig lidt |
@@ -167,7 +169,8 @@ hvor man skal strække så hårdt som muligt.
 | Det strakte ben er kun halvt strakt | Bøj mindre frem, så benet kan strækkes |
 | Benet presses igennem ubehag | Bøj knæet lidt mere |
 
-**Skal kunne ses:** Et tydeligt lige ben, lang ryg og numsen bagud. Roligt skift.
+**Skal kunne ses:** Det strakte ben er helt lige og lodret. Kun overkroppen er bøjet ind over
+bordet, med lang ryg. Roligt skift.
 
 **Ikke for alle:** Kilden fraråder den muligvis ved nyopstået eller forværret iskias og ved
 følelsesløshed eller prikken ned i foden. Spørg en læge eller fysioterapeut først. [16]
@@ -206,7 +209,7 @@ andre tilstande. Læs vejledningen til brættet, og spørg en læge ved tvivl. [
 | Donkey kicks | "Løft foden et lille stykke" | "Hoften bliver i gulvet" |
 | Hoftestræk | "Skub hoften roligt frem" | Halebenet ind først, så hoften frem. Hold i 5 sek. |
 | Hoftebøjning | "Skub numsen bagud" | Tilføjet: ryggen svajer ikke |
-| Elephant walks | "Bøj dig kun så langt frem ..." | Tilføjet: numsen bagud, lang ryg |
+| Elephant walks | "Bøj dig kun så langt frem ..." | Benene lodret, overkroppen ind over bordet |
 
 ## Hvor sikker er viden?
 - **God enighed:** hoftebøjning, hoftestræk og slutstillingen i sideplanke.

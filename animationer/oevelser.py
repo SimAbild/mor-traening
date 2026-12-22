@@ -137,10 +137,10 @@ def stol():
 
 def elephant(bal):
     """bal = 1: det nærmeste ben er strakt. bal = -1: det fjerneste er strakt."""
-    tilbage, haev = -.17, .014
+    tilbage, haev = 0., .014                     # hoften er lige over anklerne: lodrette ben
     strakt_hofte = v(tilbage, ANKEL + np.sqrt(STRAKT_BEN**2 - tilbage**2 - .012**2), 0)
     midte = strakt_hofte - v(0, haev, 0)
-    ryg = retning(52)
+    ryg = retning(62)
     k = Krop(midte, ryg, v(1, -.5, 0), hoved_op=ryg + v(.04, .02, 0))
     for s in (1, -1):
         strakt = (1 + s * bal) / 2
@@ -149,7 +149,7 @@ def elephant(bal):
         taa, saal = v(np.cos(vip), -np.sin(vip), 0), v(-np.sin(vip), -np.cos(vip), 0)
         ankel = v(.115, ANKEL - .053, .10 * s) - saal * .053 - taa * .115
         k.ben(s, ankel, taa, knae_mod=v(1, 0, .04 * s), saal=saal)
-        k.arm(s, v(.675, .945, .15 * s), v(0, -1, .5 * s), fingre=v(1, -.05, 0))
+        k.arm(s, v(.85, .945, .15 * s), v(0, -1, .5 * s), fingre=v(1, -.05, 0))
         k.baglaar(s, strakt**1.5)
     return k
 
@@ -196,9 +196,9 @@ OEVELSER = {
     "hoftestraek": Oevelse(hoftestraek, Kamera((-1.0, 1.45, 3.9), (.27, .78, 0), 3.9), frem_og_tilbage(18, 85, 700, 2500),
                            stol() + [Kasse((-.42, 0, -.95), (.89, .915, -.42), SKAB, skabsfront=2),
                                      Kasse((.90, 0, -.95), (.93, 1.45, .28), (240, 240, 243))]),
-    "elephant-walks": Oevelse(elephant, Kamera((-.85, 1.50, 3.60), (.27, .655, 0), 4.0),
+    "elephant-walks": Oevelse(elephant, Kamera((-.75, 1.50, 3.65), (.33, .64, 0), 4.2),
                               [(x, 800 if i in (0, 15) else 85) for i, x in enumerate(_skift + [-x for x in _skift])],
-                              [koekkenbord(.60)]),
+                              [koekkenbord(.42)]),
     "vibrationsbraet": Oevelse(vibration, Kamera((-.95, 1.50, 3.9), (.22, .84, 0), 3.8), [(1, 60), (-1, 60)],
                                [koekkenbord(.33)], rystestreger,
                                lambda p: [Kasse((-.17, .0, -.33), (.27, PLADE + ryst(p), .33), (120, 126, 138))]),
