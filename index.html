@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <!-- Gør at siden åbner som en app fra iPhones hjemmeskærm -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Træning">
+  <link rel="apple-touch-icon" href="ikon.png">
+  <link rel="icon" href="ikon.png">
+  <link rel="manifest" href="manifest.json">
+  <title>Træning</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app"></main>
+  <dialog id="vejledning" aria-labelledby="vejledning-titel"></dialog>
+
+  <!-- Rækkefølgen er vigtig: app.js bruger de to andre filer -->
+  <script src="js/program.js"></script>
+  <script src="js/lager.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

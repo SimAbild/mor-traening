@@ -1,0 +1,167 @@
+:root {
+  --baggrund: #000;
+  --kort: #1c1c1e;
+  --knap: #2c2c2e;
+  --tekst: #fff;
+  --graa: #b8b8be;
+  --blaa: #0b74e5;
+  --blaa-tekst: #5eb0ff;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html { background: var(--baggrund); color-scheme: dark; -webkit-text-size-adjust: 100%; }
+
+body {
+  font: 1.25rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--tekst);
+}
+
+#app {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 1rem) 1rem calc(env(safe-area-inset-bottom) + 2rem);
+}
+
+h1 { font-size: 2rem; line-height: 1.2; }
+h2 { font-size: 1.5rem; line-height: 1.25; }
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:active { opacity: .7; }
+button:focus-visible { outline: 3px solid var(--blaa-tekst); outline-offset: 2px; }
+
+.graa { color: var(--graa); }
+.skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.kort { background: var(--kort); border-radius: 1rem; padding: 1.25rem; margin-top: 1rem; }
+
+.primaer, .sekundaer {
+  display: block;
+  width: 100%;
+  min-height: 4rem;
+  margin-top: 1rem;
+  border-radius: .9rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: var(--blaa);
+}
+.sekundaer { background: var(--knap); }
+
+.rund {
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--knap);
+  font-size: 2rem;
+  line-height: 1;
+}
+.rund:disabled { opacity: .25; }
+
+.top { display: flex; align-items: center; gap: 1rem; }
+.top.fast {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 -1rem;
+  padding: calc(env(safe-area-inset-top) + .5rem) 1rem .5rem;
+  background: var(--baggrund);
+}
+.status { margin-left: auto; color: var(--blaa-tekst); font-weight: 700; white-space: nowrap; }
+
+/* Brugere */
+.bruger { display: flex; align-items: center; gap: 1rem; width: 100%; font-size: 1.75rem; font-weight: 700; }
+.avatar { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--blaa); }
+.pil { margin-left: auto; color: var(--graa); }
+
+/* Kalender */
+.maaned { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.maaned h2::first-letter { text-transform: uppercase; }
+.gitter { display: grid; grid-template-columns: repeat(7, 1fr); gap: .4rem 0; justify-items: center; }
+.ugedage { color: var(--graa); font-size: 1rem; margin-bottom: .4rem; }
+.dag { padding: 0; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; }
+.i-dag { color: var(--blaa-tekst); font-weight: 700; box-shadow: inset 0 0 0 2px var(--blaa-tekst); }
+.traenet { background: var(--blaa); color: var(--tekst); font-weight: 700; }
+
+.hjaelp { margin-top: 1rem; font-size: 1.1rem; text-align: center; }
+
+/* Træning */
+.besked { color: var(--graa); margin-top: .5rem; }
+.fejl { color: #ff8a80; font-weight: 700; margin-top: 1rem; }
+.oevelse { display: block; width: 100%; padding: 0 0 .5rem; text-align: left; }
+.oevelse-navn { display: block; font-size: 1.4rem; font-weight: 700; line-height: 1.25; }
+.vis { display: inline-block; padding: .4rem 0; color: var(--blaa-tekst); }
+
+.raekke { display: flex; gap: .6rem; margin-top: .6rem; }
+.saet {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 4.25rem;
+  padding: .5rem .75rem;
+  border-radius: .9rem;
+  background: var(--knap);
+  text-align: left;
+  line-height: 1.25;
+}
+.saet-tekst strong { display: block; }
+.boks {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--graa);
+  border-radius: .7rem;
+}
+.boks svg, .stort-flueben svg { width: 80%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.boks svg { visibility: hidden; }
+.saet[aria-pressed="true"] { background: #0a3a70; }
+.saet[aria-pressed="true"] .boks { background: var(--blaa); border-color: var(--blaa); }
+.saet[aria-pressed="true"] .boks svg { visibility: visible; }
+
+.tid { flex: none; width: 6.25rem; border-radius: .9rem; border: 2px solid var(--blaa-tekst); color: var(--blaa-tekst); font-weight: 700; line-height: 1.2; }
+.tid.koerer { background: var(--blaa); border-color: var(--blaa); color: var(--tekst); font-variant-numeric: tabular-nums; }
+.tid small { display: block; font-size: 1rem; font-weight: 400; }
+
+.juster { display: flex; align-items: center; justify-content: space-between; margin: .25rem 0 .5rem; }
+.maal { font-size: 1.75rem; font-weight: 700; text-align: center; line-height: 1.1; }
+.maal small { display: block; font-size: 1rem; font-weight: 400; color: var(--graa); }
+.fremgang { font-size: 1.1rem; text-align: center; }
+
+/* Færdig */
+.flot { min-height: 75vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.stort-flueben { display: grid; place-items: center; width: 7rem; height: 7rem; margin-bottom: 1.5rem; border-radius: 50%; background: var(--blaa); }
+
+/* Vejledning */
+dialog {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  border: 0;
+  padding: calc(env(safe-area-inset-top) + 1rem) 1rem calc(env(safe-area-inset-bottom) + 1rem);
+  background: var(--baggrund);
+  color: var(--tekst);
+}
+.medie { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; border-radius: 1rem; background: #fff; margin-bottom: 1.25rem; }
+.medie.tom { display: grid; place-items: center; background: var(--kort); color: var(--graa); }
+.fokus { margin: .5rem 0 1rem; color: var(--blaa-tekst); font-weight: 700; }
+dialog ol { padding-left: 1.75rem; }
+dialog li { margin-bottom: .6rem; }
+dialog .primaer { position: sticky; bottom: 0; }
+.stort-bogstav::first-letter { text-transform: uppercase; }
+.resultater { list-style: none; padding: 0; margin: 1rem 0; }
+.resultater li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0; padding: .9rem 0; border-bottom: 1px solid var(--knap); }
+.resultater small { display: block; color: var(--graa); font-size: 1rem; }
+.resultater strong { white-space: nowrap; }
