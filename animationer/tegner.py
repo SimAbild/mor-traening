@@ -2,7 +2,7 @@
 import numpy as np
 from PIL import Image, ImageDraw
 
-from figur import BUKSER, TROEJE, enhed, v
+from figur import enhed, v
 
 BREDDE, HOEJDE, SKALA, FELT = 640, 480, 2, 32
 FARVER = np.array([[222, 222, 226], [120, 160, 205], [92, 100, 116], [70, 74, 84], [96, 84, 78]], np.float32)

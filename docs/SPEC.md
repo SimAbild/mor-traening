@@ -47,8 +47,8 @@ Rigtigt login, server og database, grafer, flere programmer og notifikationer.
 |---|---|---|---|
 | B1 | HTML, CSS og JavaScript uden framework | Simpelt og kræver intet build-step | Gælder |
 | B2 | Data gemmes i `localStorage` | Kun én bruger og ingen server | Gælder |
-| B3 | JavaScript-moduler (`import`/`export`) | Tydeligt, hvad hver fil afhænger af | Foreslået |
-| B4 | Danske navne i koden beholdes | Omdøbning giver risiko uden gevinst | Foreslået |
+| B3 | JavaScript-moduler (`import`/`export`) | Tydeligt, hvad hver fil afhænger af | Gælder |
+| B4 | Danske navne i koden beholdes | Omdøbning giver risiko uden gevinst | Gælder |
 | B5 | Animationer tegnes i 2D med 3D-perspektiv af vores eget program | Godkendt prøve, ingen licens og intet at installere | Stilen er godkendt |
 
 ## 5. Animationer
@@ -66,14 +66,18 @@ fylder typisk mindre.
 **Status:** Alle seks er lavet efter `OEVELSER.md`. `animationer/tjek_form.py` kontrollerer formen.
 
 ## 6. Kodestruktur
-| Fil | Ansvar |
+| Fil i `js/` | Ansvar |
 |---|---|
-| `program.js` | Øvelserne |
+| `app.js` | Starter appen og sender hvert tryk videre |
+| `program.js` | Øvelserne og brugerne |
+| `beregninger.js` | Dato, mål, sæt, fremgang og tællere, uden HTML |
 | `lager.js` | Gemmer og henter data |
-| `beregninger.js` | Dato, mål, fremgang og tællere, uden HTML |
 | `nedtaelling.js` | Tid, lyd og tændt skærm |
+| `skaerm.js` | Skifter skærm og åbner vinduet ovenpå |
 | `forside.js`, `kalender.js`, `traening.js`, `vejledning.js` | Én skærm eller ét vindue hver |
-| `app.js` | Starter appen og forbinder delene |
+
+Beregningerne testes med `npm test`. Appen skal åbnes gennem en webserver, fordi den
+bruger moduler: `python -m http.server`.
 
 ## 7. Arbejdsproces
 1. **Ønske:** Claude interviewer Simon og skriver krav og acceptkriterier her.
