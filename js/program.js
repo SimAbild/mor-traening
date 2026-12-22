@@ -119,6 +119,6 @@ const PROGRAM = {
   ]
 };
 
-const BRUGERE = [
+export const BRUGERE = [
   { id: "mor", navn: "Mor", program: PROGRAM }
 ];

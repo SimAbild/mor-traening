@@ -69,7 +69,7 @@ def hinge(p):
 def sideplanke(p):
     p = bloed(p)
     haeld = np.radians(mellem(20.5, 24.5, p))
-    akse, opad = v(np.cos(haeld), np.sin(haeld), 0), v(-np.sin(haeld), np.cos(haeld), 0)
+    opad = v(-np.sin(haeld), np.cos(haeld), 0)
     lige = np.radians(24.5)
     knae = v(0, .105, 0)
     albue = v(.8465 * np.cos(lige) + .155 * np.sin(lige), .04, 0)

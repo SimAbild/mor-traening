@@ -1,7 +1,7 @@
 // Al lagring ligger her. Vil du senere bruge en database,
 // er det kun denne fil, der skal skiftes ud.
 
-const Lager = {
+export const Lager = {
   hent(noegle, standard) {
     try {
       return JSON.parse(localStorage.getItem(noegle)) ?? standard;
